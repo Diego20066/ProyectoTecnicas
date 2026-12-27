@@ -138,6 +138,7 @@ function limpiarFormulario() {
 function eliminarCurso(indice) {
     if (confirm("¿Estás seguro de que deseas eliminar el registro?")) {
         cursos.splice(indice, 1);
+        limpiarFormulario(); // evita actualizar una fila equivocada si se estaba editando
         document.getElementById("tabla-cursos").innerHTML = "";
         cursos.forEach((curso, i) => {
             agregarCursosATabla(curso, i + 1);
@@ -179,8 +180,8 @@ function actualizarCursoExistente() {
         return;
     }
 
-    if (semestre < 1 || semestre > 10) {
-        alert("El número de semestres debe estar entre 1 y 10.");
+    if (semestre < 8 || semestre > 10) {
+        alert("El número de semestres debe estar entre 8 y 10.");
         return;
     }
 
